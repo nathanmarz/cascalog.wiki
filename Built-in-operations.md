@@ -66,6 +66,12 @@ Similar to `!count`, but count values regardless whether they are null or not.
 ## distinct-count
 Similar to `count`, but only count distinct items. Null values would be counted as one.
 
+```clojure
+(<- [?count] 
+    (source !val) 
+    (c/distinct-count !val :> ?count))
+```
+
 ## each
 Apply the specified function to each of the input variable. Number of inputs must equal number of output fields if the function is expected to return a value, otherwise there is no output variables.
 
