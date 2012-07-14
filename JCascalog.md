@@ -13,9 +13,8 @@ Let's take a look at some simple queries. You can see the datasets we'll be quer
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person"),
-    new Predicate(Playground.AGE, new Fields("?person", 25))
-    ));
+  new Subquery("?person")
+    .predicate(Playground.AGE, "?person", 25));
 ```
 
 When you run this query, you'll get this as output:
@@ -35,17 +34,16 @@ What this query says is:
 3. A `Subquery` represents a set of tuples that is computed by doing computation over other sets of tuples. This `Subquery` says:
   - I emit output tuples containing one field called "?person"
   - I read from the Playground.AGE dataset, binding the first field of the dataset to "?person" and only keeping tuples where the second field is 25
-4. A `Subquery` contains an "output fields declaration", the names for the output tuples of the subquery, and then a list of `Predicate` which define and constrain those output variables. Everything you could imagine doing: sourcing data, functions, filtering, aggregations, grouping, secondary sorting... is done via this single `Predicate` abstraction.
+4. A `Subquery` contains an "output fields declaration", the names for the output tuples of the subquery, and then any number of predicates which define and constrain those output variables. Everything you could imagine doing: sourcing data, functions, filtering, aggregations, grouping, secondary sorting... is done via predicates.
 
 Here's a slightly more complicated query that prints all the people less than 30 years old:
 
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person"),
-    new Predicate(Playground.AGE, new Fields("?person", "?age")),
-    new Predicate(new LT(), new Fields("?age", 30))
-    ));
+  new Subquery("?person")
+    .predicate(Playground.AGE, "?person", "?age")
+    .predicate(new LT(), "?age", 30));
 ```
 
 This query works like this:
@@ -59,10 +57,9 @@ This query only prints out the names of the people. If you want to emit 2-tuples
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person", "?age"),
-    new Predicate(Playground.AGE, new Fields("?person", "?age")),
-    new Predicate(new LT(), new Fields("?age", 30))
-    ));
+  new Subquery("?person", "?age")
+    .predicate(Playground.AGE, "?person", "?age")
+    .predicate(new LT(), "?age", 30));
 ```
 
 This query will print out:
@@ -83,10 +80,9 @@ So far you've seen how to read tuples and filter them. Let's look at an example 
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person", "?age", "?double-age"),
-    new Predicate(Playground.AGE, new Fields("?person", "?age")),
-    new Predicate(new Multiply(), new Fields("?age", 2), new Fields("?double-age"))
-    ));
+  new Subquery("?person", "?double-age")
+    .predicate(Playground.AGE, "?person", "?age")
+    .predicate(new Multiply(), "?age", 2).out("?double-age"));
 ```
 
 The interesting thing in this query is the second predicate doing the Multiply operation. This predicate says:
@@ -102,7 +98,7 @@ There are two kinds of fields you can use in Cascalog:
 1. "Vars": These are strings that start with "?", "!", or "!!". A var binds to the output of a predicate and represents all the values for that portion of all tuples emitted by that predicate.
 2. "Constants": Constants are everything else. When used as an input field, it will serve as input to that function. When used as an output field, it acts as a filter by filtering out any tuples that did not produce that constant as output.
 
-By defaults, Cascalog auto-distincts the output of queries (that don't contain any aggregators – more on this in a bit). For instance, take a look at the FOLLOWS dataset:
+You can have JCascalog emit a distincted set of tuples using Options/DISTINCT as a predicate. For instance, take a look at the FOLLOWS dataset:
 
 ```
 ["alice" "david"]
@@ -128,9 +124,9 @@ Now let's say you want all the values of the first field. If you run this query:
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person"),
-    new Predicate(Playground.FOLLOWS, new Fields("?person", "_"))
-    ));
+  new Subquery("?person")
+    .predicate(Playground.FOLLOWS, "?person", "_")
+    .predicate(Option.DISTINCT, true));
 ```
 
 You get the unique set of values for that first field:
@@ -153,10 +149,8 @@ In contrast, if you run this query:
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person"),
-    new Predicate(Playground.FOLLOWS, new Fields("?person", "_")),
-    Option.distinct(false)
-    ));
+  new Subquery("?person")
+    .predicate(Playground.FOLLOWS, "?person", "_"));
 ```
 
 You get a non-distinct result:
@@ -183,7 +177,7 @@ luanne
 -----------------------
 ```
 
-The only difference between the queries is the addition of the `Option.distinct(false)` clause. "Option predicates" are a special kind of predicate which tweak various aspects of how a query executes.
+"Option predicates" are a special kind of predicate which tweak various aspects of how a query executes.
 
 Also notice the use of the underscore for binding to the second field of the FOLLOWS dataset. "_" is a special field that will ignore the values for that field.
 
@@ -194,10 +188,9 @@ Let's look at an example of how you would do a join between two datasets. Here's
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person"),
-    new Predicate(Playground.FOLLOWS, new Fields("emily", "?person")),
-    new Predicate(Playground.GENDER, new Fields("?person", "m"))
-    ));
+  new Subquery("?person")
+    .predicate(Playground.FOLLOWS, "emily", "?person")
+    .predicate(Playground.GENDER, "?person", "m"));
 ```
 
 Joins are implicit in Cascalog. What causes a join is two different data sources sharing a variable name. In this case, the `?person` var is shared between the output of FOLLOWS and GENDER so Cascalog does an inner join between the two datasets.
@@ -212,19 +205,16 @@ Here's how you would do a query that emits all follows relationships where each 
 
 ```java
 Subquery manyFollows =
-        new Subquery(
-            new Fields("?person"),
-            new Predicate(Playground.FOLLOWS, new Fields("?person", "_")),
-            new Predicate(new Count(), new Fields("?count")),
-            new Predicate(new GT(), new Fields("?count", 2))
-            );
+        new Subquery("?person")                    
+            .predicate(Playground.FOLLOWS, "?person", "_")
+            .predicate(new Count(), "?count")
+            .predicate(new GT(), "?count", 2);
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person1", "?person2"),
-    new Predicate(manyFollows, new Fields("?person1")),
-    new Predicate(manyFollows, new Fields("?person2")),
-    new Predicate(Playground.FOLLOWS, new Fields("?person1", "?person2"))
-    ));
+  new Subquery("?person1", "?person2")
+    .predicate(manyFollows, "?person1")
+    .predicate(manyFollows, "?person2")
+    .predicate(Playground.FOLLOWS, "?person1", "?person2"));
 ```
 
 First the subquery "manyFollows" is created that emits all people that follow more than two people. Then, a query is executed which does joins against "manyFollows" to filter the FOLLOWS records.
@@ -235,18 +225,15 @@ Finally, here's how you could make the last query slightly more concise:
 
 ```java
 Subquery manyFollows =
-        new Subquery(
-            new Fields("?person"),
-            new Predicate(Playground.FOLLOWS, new Fields("?person", "_")),
-            new Predicate(new Count(), new Fields("?count")),
-            new Predicate(new GT(), new Fields("?count", 2))
-            );
+        new Subquery("?person")
+            .predicate(Playground.FOLLOWS, "?person", "_")
+            .predicate(new Count(), "?count")
+            .predicate(new GT(), "?count", 2);
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?person1", "?person2"),
-    new Predicate(Api.each(manyFollows), new Fields("?person1", "?person2")),
-    new Predicate(Playground.FOLLOWS, new Fields("?person1", "?person2"))
-    ));
+  new Subquery("?person1", "?person2")
+    .predicate(Api.each(manyFollows), "?person1", "?person2")
+    .predicate(Playground.FOLLOWS, "?person1", "?person2"));
 ```
 
 Note the `Api.each` call. This creates something called a "predicate macro" that will expand that predicate into the two predicates from the first implementation of this query by applying `manyFollows` to each input var to the predicate. More on predicate macros later.
@@ -271,10 +258,10 @@ This operation grabs the first field of its input as the sentence and then emits
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?word"),
-    new Predicate(Playground.SENTENCE, new Fields("?sentence")),
-    new Predicate(new Split(), new Fields("?sentence"), new Fields("?word"))
-    ));
+  new Subquery("?word")
+    .predicate(Playground.SENTENCE, "?sentence")
+    .predicate(new Split(), "?sentence").out("?word")
+    .predicate(Option.DISTINCT, true));
 ```
 
 Now let's say you want to implement word count over the SENTENCE dataset, the canonical MapReduce query. Here's how you implement it:
@@ -282,11 +269,10 @@ Now let's say you want to implement word count over the SENTENCE dataset, the ca
 ```java
 Api.execute(
   new StdoutTap(),
-  new Subquery(new Fields("?word", "?count"),
-    new Predicate(Playground.SENTENCE, new Fields("?sentence")),
-    new Predicate(new Split(), new Fields("?sentence"), new Fields("?word")),
-    new Predicate(new Count(), new Fields("?count"))
-    ));
+  new Subquery("?word", "?count")
+    .predicate(Playground.SENTENCE, "?sentence")
+    .predicate(new Split(), "?sentence").out("?word")
+    .predicate(new Count(), "?count"));
 ```
 
 The only difference with the last query is the addition of the "Count" predicate.
@@ -311,10 +297,9 @@ So far all the queries have only been working in-memory by reading from in-memor
 ```java
 Api.execute(
   Api.hfsTextline("/tmp/myresults"),
-  new Subquery(new Fields("?count"),
-    new Predicate(Api.hfsTextline("src/jvm/jcascalog/example"), new Fields("_")),
-    new Predicate(new Count(), new Fields("?count"))
-    ));
+  new Subquery("?count")
+    .predicate(Api.hfsTextline("src/jvm/jcascalog/example"), "_")
+    .predicate(new Count(), "?count"));
 ```
 
 `Api.hfsTextline` is a helper function to create a [Cascading Tap](http://www.cascading.org/1.2/userguide/html/ch03s03.html) that reads from HDFS using the `TextLine` format. Any Cascading tap can be used in Cascalog queries.
