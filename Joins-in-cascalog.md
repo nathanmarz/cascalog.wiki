@@ -187,4 +187,4 @@ This is usually a mistake, and causes a massive tuple blowup, but if you must do
     => (["sam" "burger"] ["sam" "cake"] ["wendy" "burger"] ["wendy" "cake"])
 ```
 
-Note that `??<-` defines a query, executes it, and returns the result in the form of a clojure sequence, as discussed [[Defining and executing queries|here]].
+Note that `??<-` defines a query, executes it, and returns the result in the form of a clojure sequence, as discussed [[here|Defining and executing queries]].
