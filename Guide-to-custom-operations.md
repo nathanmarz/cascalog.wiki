@@ -25,6 +25,13 @@ Or (note the use of stringified variable names; the `:>>` operator will interpol
     (<- output-variables 
         (generator :>> output-variables))
 ```
+
+If no `:>` keyword is specified, the variables are considered input variables for operations and output variables for generators and aggregators. Hence this code will result in the same output:
+
+```clojure
+    (<- [?a ?b] (generator-seq ?a ?b))
+```
+
 Cascalog allows for three types of generators:
 
 **Clojure Sequences**: These are the simplest form of generator, and are ideal for testing (note the use of the `?<-` operator to actually run the queries and emit their output to `stdout` - if we were just defining the queries we would use the `<-` operator). For example:
