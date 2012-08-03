@@ -95,7 +95,7 @@ e.g.
 ```clojure
         (defmapop add-2-fields [x] [1 2]) 
 
-        (<- [?a ?b ?c] (test-tap _ ?a) (add-2-fields ?a :> ?b ?c) 
+        (<- [?a ?b ?c] (test-tap _ ?a) (add-2-fields ?a :> ?b ?c)) 
 ```
 
 Results in: 
