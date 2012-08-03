@@ -10,22 +10,30 @@ Let's go into each of these in a bit more depth.
 
 ## Generators ##
 
-A cascalog generator appears within a query as a list with the generator var, following by a number of output variables equal to the generator's tuple fields. A generator with two output fields looks like this:
+A cascalog generator appears within a query as a list with the generator var, following by a number of output variables equal to the generator's tuple fields. A generator with two output fields can be composed in two ways, depending on if you have defined an array that holds the variables you wish to output the generated data to:
 
 ```clojure
     (<- [?a ?b]
-        (generator ?a ?b))
+        (generator :> ?a ?b))
 ```
 
+Or (note the use of stringified variable names; the `:>>` operator will interpolate them for you)
+
+```clojure
+    (def output-variables ["?a" "?b"])
+
+    (<- output-variables 
+        (generator :>> output-variables))
+```
 Cascalog allows for three types of generators:
 
-**Clojure Sequences**: These are the simplest form of generator, and are ideal for testing. For example:
+**Clojure Sequences**: These are the simplest form of generator, and are ideal for testing (note the use of the `?<-` operator to actually run the queries and emit their output to `stdout` - if we were just defining the queries we would use the `<-` operator). For example:
 
 ```clojure
     (def generator-seq [["a" 1]
                         ["b" 2]])
 
-    (<- [?a ?b] (generator-seq ?a ?b))
+    (?<- (stdout) [?a ?b] (generator-seq :> ?a ?b))
 ```
 
 Results in:
@@ -39,7 +47,7 @@ Results in:
 
 ```clojure
     (let [subquery (<- [?a ?b] (generator-seq ?a ?b))]
-      (<- [?also-a ?also-b]
+      (?<- (stdout) [?also-a ?also-b]
           (subquery ?also-a ?also-b)))
 ```
 
@@ -64,7 +72,7 @@ The following query:
 
 ```clojure
     (let [text-tap (hfs-textline "/some/textfile.txt")]
-      (<- [?textline]
+      (?<- (stdout) [?textline]
           (text-tap ?textline)))
 ```
 
@@ -95,7 +103,7 @@ e.g.
 ```clojure
         (defmapop add-2-fields [x] [1 2]) 
 
-        (<- [?a ?b ?c] (test-tap _ ?a) (add-2-fields ?a :> ?b ?c)) 
+        (?<- (stdout) [?a ?b ?c] (test-tap :> _ ?a) (add-2-fields ?a :> ?b ?c)) 
 ```
 
 Results in: 
@@ -111,7 +119,7 @@ Results in:
 ```clojure
         (deffilterop is-2? [x] (= x 2)) 
 
-        (<- [?a] (test-tap ?a ?b) (is-2? ?b)) 
+        (?<- (stdout) [?a] (test-tap :> ?a ?b) (is-2? ?b)) 
 ```
 
 Results in: 
@@ -123,7 +131,7 @@ Results in:
 Note that filtering can also be accomplished by defining static variables within some query. For example, the above query could be replaced with 
 
 ```clojure
-        (<- [?a] (test-tap ?a 2))
+        (?<- (stdout) [?a] (test-tap :> ?a 2))
 ```
 
 and produce identical results.
@@ -133,7 +141,7 @@ and produce identical results.
 ```clojure
         (defmapcatop two-more-tuples [x] [ [(inc x)] [(+ 2 x)] ]) 
 
-        (<- [?a ?b ?c] (test-tap ?a ?b) (two-more-tuples ?b :> ?c)) 
+        (?<- (stdout) [?a ?b ?c] (test-tap :> ?a ?b) (two-more-tuples ?b :> ?c)) 
 ```
 
 Results in:
@@ -153,7 +161,7 @@ Results in:
 ```clojure
     (defn mk-query [op]
       (<- [?a ?b]
-          (test-tap _ ?a)
+          (test-tap :> _ ?a)
           (op ?a :> ?b)))
 ```
 
@@ -176,7 +184,7 @@ The `op` passed to `mk-query` must either be defined using one of Cascalog's `de
 ```clojure
         (defbufferop dosum [tuples] [(reduce + (map first tuples))]) 
 
-        (<- [?a ?sum] (test-tap ?a ?b) (dosum ?b :> ?sum)) 
+        (<- [?a ?sum] (test-tap :> ?a ?b) (dosum ?b :> ?sum)) 
 ```
 
 Results in: 
