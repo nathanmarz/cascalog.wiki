@@ -19,7 +19,7 @@ The following query filters out all people in the dataset under 40:
         (< ?age 40))
 ```
 
-This query does nothing on its own. It can act as a generator for other queries, as described [[Guide to custom operations|here]], or we can bind it to an output tap with the query execution operator.
+This query does nothing on its own. It can act as a generator for other queries, as described [[here|Guide to custom operations]], or we can bind it to an output tap with the query execution operator.
 
 ## ?- ##
 
