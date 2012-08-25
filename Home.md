@@ -36,7 +36,6 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 - [Why Yieldbot chose Cascalog over Pig for Hadoop processing](http://tech.backtype.com/52456836)
 - [Summarizing next-gen sequencing variation statistics with Hadoop using Cascalog](http://bcbio.wordpress.com/2011/07/04/summarizing-next-gen-sequencing-variation-statistics-with-hadoop-using-cascalog/)
 - [Which operation def macro should I use in Cascalog?](http://entxtech.blogspot.com/2010/12/which-operation-def-macro-should-i-use.html)
-- [Predicate macros](http://groups.google.com/group/cascalog-user/browse_thread/thread/33f9b69bf18c9bdc)
 - [Cascalog made easier](http://jimdrannbauer.com/2011/02/04/cascalog-made-easier/)
 - [Generator as filter / negations](http://groups.google.com/group/cascalog-user/browse_thread/thread/17bbe772159b8ffa)
 - [Catching errors with traps](http://groups.google.com/group/cascalog-user/browse_thread/thread/f9257bf8002e053a)
