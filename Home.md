@@ -41,6 +41,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 - [Catching errors with traps](http://groups.google.com/group/cascalog-user/browse_thread/thread/f9257bf8002e053a)
 - [Testing Cascalog with Midje](http://sritchie.github.com/2011/09/30/testing-cascalog-with-midje.html)
 - [Testing Cascalog with Midje, Part 2](http://sritchie.github.com/2012/01/22/cascalog-testing-20.html)
+- [Cascalog for the Impatient](https://github.com/Quantisan/Impatient)
 
 ## Documentation Todo
 
