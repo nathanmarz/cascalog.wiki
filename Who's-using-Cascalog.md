@@ -33,6 +33,17 @@ work with Cascalog is available <a href="http://bcbio.wordpress.com/2011/07/04/s
 
 </tr>
 <tr>
+
+<tr>
+<td>
+<img src="http://static.sl.lumosity.com/compiled/brochure_ware/pages/about/press/logos/images/lumosity_logo-0729e61868aef87b41cbacb2c4cf289f.png" width=250px />
+</td>
+<td>
+<p>At Lumosity, we are committed to pioneering the understanding and enhancement of the human brain to give each person the power to unlock their full potential. Data analysis is an important part of our business, whether it's to conduct new scientific studies to learn more about the human brain, or analyze user behavior on our site to optimize Lumosity and the training experience. Cascalog allows our Research & Development team to efficiently analyze our database of human cognitive performance – the largest in the world with over 450 million data points - to gain new insights on cognitive training.</p>
+</td>
+</tr>
+
+
 <td>
 <img src="http://si0.twimg.com/a/1310175040/images/logos/logo_twitter_withbird_1000_allblue.png" width=250px />
 </td>
