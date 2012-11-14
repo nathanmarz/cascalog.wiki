@@ -7,7 +7,7 @@ Cascalog is hosted at the [Clojars maven repo](http://clojars.org/cascalog).
 
 Read the tutorials and follow along in your REPL. Experiment with Cascalog's playground dataset. The tutorials can be found [here](http://nathanmarz.com/blog/introducing-cascalog-a-clojure-based-query-language-for-hado.html) and [here](http://nathanmarz.com/blog/new-cascalog-features-outer-joins-combiners-sorting-and-more.html).
 
-Nathan's [tech talk at LinkedIn](http://sna-projects.com/blog/2010/11/clojure-at-backtype) goes through an in-depth example of using Cascalog to perform a complex query on real-world data. Watching this talk in full is highly recommended.
+Nathan's [tech talk at LinkedIn](http://vimeo.com/16398892) goes through an in-depth example of using Cascalog to perform a complex query on real-world data. Watching this talk in full is highly recommended.
 
 The Cascalog api is defined in the [api.clj](https://github.com/nathanmarz/cascalog/blob/master/src/clj/cascalog/api.clj) and [ops.clj](https://github.com/nathanmarz/cascalog/blob/master/src/clj/cascalog/ops.clj) source code files. The files are pretty short, and it's recommended that you read through those files and familiarize yourself with the API.
 
