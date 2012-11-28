@@ -27,6 +27,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 - [[Built-in operations]]
 - [[Predicate macros]]
 - [[Cascalog and Hadoop Security]]
+* [[Troubleshooting, testing and live coding]]
 
 ## Articles around the web
 
