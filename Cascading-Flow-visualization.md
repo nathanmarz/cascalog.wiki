@@ -1,6 +1,6 @@
 # Cascading Flow visualization
 
-Cascading offers functionality to visualize a flow [documentation](http://docs.cascading.org/cascading/2.0/userguide/htmlsingle/#N21DE9). A flow is what is being run when you call `?-` or `?<-` in Cascalog.
+Cascading offers functionality to visualize a flow [[documentation](http://docs.cascading.org/cascading/2.0/userguide/htmlsingle/#N21DE9)]. A flow is what is being run when you call `?-` or `?<-` in Cascalog.
 
 A simple cascalog query like this:
 
