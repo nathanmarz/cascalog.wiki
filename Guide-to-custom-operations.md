@@ -249,5 +249,6 @@ Again, our results are the same:
 
 Future revisions will include discussion of:
 
+* `defbufferiterop`
 * `defmultibufferop`
 * `defparallelbuf`
