@@ -1,5 +1,3 @@
-TODO: This page is a draft and shall be expanded.
-
 Troubleshooting
 ---------------
 
