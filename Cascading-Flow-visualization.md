@@ -10,6 +10,13 @@ A simple cascalog query like this:
 
 Can be turned into [DOT](http://en.wikipedia.org/wiki/DOT_language) output:
 
+Since https://github.com/nathanmarz/cascalog/commit/0de9b1a8629f92128c67f62f283c1fe6ef5b0e4d
+```clojure
+(explain "cascading.dot" (<- [?a ?b] ([[1 2]] ?a ?b)))
+```
+
+otherwise:
+
 ```clojure
 (.writeDOT (compile-flow (stdout) (<- [?a ?b] ([[1 2]] ?a ?b))) "cascading.dot")
 ```
