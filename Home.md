@@ -43,6 +43,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 - [Testing Cascalog with Midje](http://sritchie.github.com/2011/09/30/testing-cascalog-with-midje.html)
 - [Testing Cascalog with Midje, Part 2](http://sritchie.github.com/2012/01/22/cascalog-testing-20.html)
 - [Cascalog for the Impatient](https://github.com/Quantisan/Impatient)
+- [Using Cascalog for Extract, Transform and Load](http://ianrumford.github.io/blog/2012/09/29/using-cascalog-for-extract-transform-and-load/)
 
 ## Documentation Todo
 
