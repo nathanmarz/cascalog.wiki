@@ -12,14 +12,14 @@ Simple example:
 
 ```clojure
 (-> tap 
-  (w/map foo in-fields out-fields)
-  (w/mapcat foo in-fields out-fields)
-  (w/filter bar in-fields)
-  (w/select in-fields)
-  (w/rename in-fields out-fields)
-  (w/group-by group-fields)
-  (w/par-agg pagg-fn in-fields out-fields)
-  (w/agg agg-fn in-fields out-fields))
+  (w/map foo a b :> c)
+  (w/mapcat foo b c :> d e)
+  (w/filter bar a b)
+  (w/select a b d)
+  (w/rename a b d :> x y z)
+  (w/group-by x y)
+  (w/par-agg pagg-fn z :> zz1)
+  (w/agg agg-fn z :> zz2))
 ```
 
 ### Functional Version
