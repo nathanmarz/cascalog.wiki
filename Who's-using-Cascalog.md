@@ -84,4 +84,14 @@ REDD Metrics
 </td>
 </tr>
 
+<tr>
+<td>
+<img src="http://dnpc2x3bdjjqt.cloudfront.net/includes/images/header/uswitch_logo-f309e969.png" />
+</td>
+<td>
+<p>
+uSwitch uses high-level data to make business decisions and drill down to the microscopic-level to enable a personalised experience to each of our customers. Cascalog sits at the heart of our modular data pipeline transforming immutable event data to clean the data and extract features for the rest of the business. Furthermore, the logical and functional nature of Cascalog enables our small data team to build simple, composable data processing workflow on scale.</p>
+</td>
+</tr>
+
 </table>
