@@ -1,12 +1,12 @@
 Low-level DSL for representing Cascading flow definitions in Clojure. 
 
 Approach:
-* Use pipeline `(->)` macro to represent Cascading pipes
-* Generate intermediate representation, the convert to Cascading assembly.
-* Functional versions first, better DSL syntax with macros layered on top
+- Use pipeline `(->)` macro to represent Cascading pipes
+- Generate intermediate representation, the convert to Cascading assembly.
+- Functional versions first, better DSL syntax with macros layered on top
 
 Questions:
-- [ ] String vs. symbol vs. keyword for tuple field names
+- String vs. symbol vs. keyword for tuple field names
 
 Simple example:
 
