@@ -8,7 +8,7 @@ The goals of JCascalog are three-fold:
 
 ## Basics
 
-Let's take a look at some simple queries. You can see the datasets we'll be querying [here](https://github.com/nathanmarz/cascalog/tree/master/src/clj/cascalog/playground.clj), and all the example code here is available in [this file](https://github.com/nathanmarz/cascalog/tree/master/src/jvm/jcascalog/example/Examples.java). Here's a query that gets all the people that are 25 years old:
+Let's take a look at some simple queries. You can see the datasets we'll be querying [here](https://github.com/nathanmarz/cascalog/tree/master/src/clj/cascalog/playground.clj), and all the example code here is available in [this file](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/jvm/jcascalog/example/Examples.java). Here's a query that gets all the people that are 25 years old:
 
 ```java
 Api.execute(
@@ -306,7 +306,7 @@ Api.execute(
 
 ## Api static methods
 
-The bulk of the JCascalog API are static methods in the `jcascalog.Api` class. These methods wrap functionality available in the [api.clj](https://github.com/nathanmarz/cascalog/blob/master/src/clj/cascalog/api.clj) and [ops.clj](https://github.com/nathanmarz/cascalog/blob/master/src/clj/cascalog/ops.clj) files. Look to those files for documentation on the functions available. Some other functions to note:
+The bulk of the JCascalog API are static methods in the `jcascalog.Api` class. These methods wrap functionality available in the [api.clj](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/clj/cascalog/api.clj) and [ops.clj](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/clj/cascalog/ops.clj) files. Look to those files for documentation on the functions available. Some other functions to note:
 
 1. `union` and `combine` are used to concatenate two or more separate sets of data into one set of data. They require that each dataset contain tuples with the same number of fields. `union` will in addition unique the tuples from the sets of data.
 2. `firstN`: This functions takes in a subquery, a number of tuples, and optional sorting arguments and returns the "first n" tuples from the set it sees. The implementation is extremely efficient and works across arbitrarily sized datasets.
@@ -314,5 +314,5 @@ The bulk of the JCascalog API are static methods in the `jcascalog.Api` class. T
 
 ## Predicate Macros
 
-- [Predicate macro interface](https://github.com/nathanmarz/cascalog/blob/master/src/jvm/jcascalog/PredicateMacro.java)
+- [Predicate macro interface](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/jvm/jcascalog/PredicateMacro.java)
 - TODO: finish
