@@ -8,7 +8,7 @@ The goals of JCascalog are three-fold:
 
 ## Basics
 
-Let's take a look at some simple queries. You can see the datasets we'll be querying [here](https://github.com/nathanmarz/cascalog/tree/master/src/clj/cascalog/playground.clj), and all the example code here is available in [this file](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/jvm/jcascalog/example/Examples.java). Here's a query that gets all the people that are 25 years old:
+Let's take a look at some simple queries. You can see the datasets we'll be querying [here](https://github.com/nathanmarz/cascalog/tree/master/src/clj/cascalog/playground.clj), and all the example code here is available in [this file](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/java/jcascalog/example/Examples.java). Here's a query that gets all the people that are 25 years old:
 
 ```java
 Api.execute(
@@ -292,13 +292,13 @@ The `jcascalog.op` package contains a useful set of common operations.
 
 ## Reading from and writing to files
 
-So far all the queries have only been working in-memory by reading from in-memory sources and writing to stdout. Here's a query that reads all the text files in the "src/jvm/jcascalog/example" directory and emits a single tuple containing the total line count for all files in that directory. The output will be emitted as a textfile to the "/tmp/myresults" directory:
+So far all the queries have only been working in-memory by reading from in-memory sources and writing to stdout. Here's a query that reads all the text files in the "src/java/jcascalog/example" directory and emits a single tuple containing the total line count for all files in that directory. The output will be emitted as a textfile to the "/tmp/myresults" directory:
 
 ```java
 Api.execute(
   Api.hfsTextline("/tmp/myresults"),
   new Subquery("?count")
-    .predicate(Api.hfsTextline("src/jvm/jcascalog/example"), "_")
+    .predicate(Api.hfsTextline("src/java/jcascalog/example"), "_")
     .predicate(new Count(), "?count"));
 ```
 
@@ -314,5 +314,5 @@ The bulk of the JCascalog API are static methods in the `jcascalog.Api` class. T
 
 ## Predicate Macros
 
-- [Predicate macro interface](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/jvm/jcascalog/PredicateMacro.java)
+- [Predicate macro interface](https://github.com/nathanmarz/cascalog/blob/81b160d9f68eb7f776b0dcf0f63e204cde319042/cascalog-core/src/java/jcascalog/PredicateMacro.java)
 - TODO: finish
