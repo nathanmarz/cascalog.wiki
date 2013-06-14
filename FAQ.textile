@@ -1,0 +1,55 @@
+h2. General FAQs
+
+* "How to use Pail?":#how-to-pail
+* "How to test a job?":#how-to-test
+
+h2. Amazon Elastic Mapreduce (EMR)
+
+* "How to deploy to EMR?":#how-to-deploy-to-emr
+* "What are common errors on EMR?":#common-errors-on-emr
+* "Why does my job fail when running on EMR, but not locally?":#failure-on-emr
+
+h2. Hadoop Configuration
+
+* "How do I make sure my libraries are loaded before the libraries of the Hadoop distribution?":#hadoop-classpath-precedence
+
+h3=. General FAQs
+
+h3=. Amazon's Elastic Mapreduce (EMR)
+
+h4. <a name="common-errors-on-emr">Q:</a> What are common errors on EMR?
+
+*A:* The following list shows the types of errors one can encounter:
+
+* ClassNotFoundExceptions due to the use of dashes ("-") in the namespaces or functions that are part of name of main classes for Hadoop. Advice: don't use dashes.
+* Classpath collisions with libraries that come with the Hadoop distribution. "See Classpath precedence":#hadoop-classpath-precedence
+
+h4. <a name="failure-on-emr">Q:</a> Why does my job fail when running on EMR, but not locally?
+
+*A:* Generally speaking EMR is different from when running locally through leiningen. The steps to debug this are the following:
+* Is there error in "this list":#common-errors-on-emr?
+* Does your job run locally on the same version of Hadoop as EMR is using. See "How to run job locally?":#how-to-run-locally
+* Does the error occur when you re-run the job? No, then wait until you see a pattern.
+* Are you using spot instances? If yes, have the instances been killed?
+* Ask the mailing list
+
+h4. <a name="how-to-deploy-to-emr">Q:</a> How to deploy to EMR?
+
+*A:* "Lemur":https://github.com/TheClimateCorporation/lemur is a tool build to easily launch Hadoop jobs to EMR
+
+h3=. Hadoop Configuration
+
+h4. <a name="hadoop-classpath-precedence">Q:</a> How do I make sure my libraries are loaded before the libraries of the Hadoop distribution?
+
+*A:* Certain Hadoop versions allow to control the classpath "precedence" through configuration options.
+
+<table>
+    <tr>
+        <th>Hadoop version(s)</th>
+        <th>Configuration option</th>
+    </tr>
+    <tr>
+        <td>0.20.203 - 0.20.205</td>
+        <td>mapreduce.user.classpath.first=true</td>
+    </tr>
+</table>
