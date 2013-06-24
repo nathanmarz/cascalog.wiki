@@ -17,7 +17,7 @@ After you've gone through the tutorials, read through the documentation on this 
 
 Cascalog can be run from the REPL on your local machine. In this case Hadoop runs in "local mode" which just means it's completely in process. This is useful for experimentation and for doing local analysis with small datasets.
 
-Cascalog comes with some "playground" datasets which are useful for learning how to use the tool. These datasets are used in the introductory tutorials and you can see them by looking at the `playground.clj` file [in the Cascalog source](https://github.com/nathanmarz/cascalog/blob/master/src/clj/cascalog/playground.clj).
+Cascalog comes with some "playground" datasets which are useful for learning how to use the tool. These datasets are used in the introductory tutorials and you can see them by looking at the `playground.clj` file [in the Cascalog source](https://github.com/nathanmarz/cascalog/blob/master/cascalog-core/src/clj/cascalog/playground.clj).
 
 ## Running Cascalog queries on a Hadoop cluster
 
