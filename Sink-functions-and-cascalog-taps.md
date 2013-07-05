@@ -61,7 +61,7 @@ Cascalog taps are like sink functions with one important addition: source querie
                      (identity "my-label" :> ?label))])]
     (cascalog-tap source-tap sink-tap)))
 ```
-We can write two simple query to see what this does:
+We can write two simple queries to see what this does:
 
 ```clojure
 (?- (custom-hfs-seqfile "foo") [[1]])
@@ -71,7 +71,7 @@ We can write two simple query to see what this does:
 ;; 1
 ;; -----------------------
 ```
-This seems like the behavior of a normal hfs-seqfile until we use the normal `hfs-seqfile`
+This seems like the behavior of a normal hfs-seqfile until we use the normal `hfs-seqfile`:
 
 ```clojure
 (?- (stdout) (hfs-seqfile "foo"))
