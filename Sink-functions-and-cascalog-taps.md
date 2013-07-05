@@ -2,7 +2,7 @@ Cascalog provides two extra abstractions around taps: sink functions and cascalo
 
 ## Sink functions
 
-Sink functions can be used to add an extra step before sink to a tap. E.g. this is the original sink function posted on the mailing list by Nathan:
+Sink functions can be used to add an extra step before sinking to a tap. E.g. this is the original sink function posted on the mailing list by Nathan:
 
 ```clojure
 (defn count-stdout [sq] 
