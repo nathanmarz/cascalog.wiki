@@ -32,7 +32,17 @@ work with Cascalog is available <a href="http://bcbio.wordpress.com/2011/07/04/s
 </td>
 
 </tr>
+
 <tr>
+<td>
+<img src="https://s3.amazonaws.com/crunchbase_prod_assets/assets/images/resized/0005/4438/54438v3-max-250x250.png" width=250px />
+</td>
+<td>
+<p>At Intent Media, we provide predictive analytics to help retailers recognize and react to the unique value of each site visitor. Cascalog allows us to efficiently analyze terabytes of data to help retailers make smart, real-time choices about who sees what and how to adapt their site to best realize the full value of each visitor.</p>
+
+<p>Cascalog is an increasingly core component of our backend modeling pipeline comprising data aggregation, pre-processing, and feature extraction.</p>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -42,7 +52,6 @@ work with Cascalog is available <a href="http://bcbio.wordpress.com/2011/07/04/s
 <p>At Lumosity, we are committed to pioneering the understanding and enhancement of the human brain to give each person the power to unlock their full potential. Data analysis is an important part of our business, whether it's to conduct new scientific studies to learn more about the human brain or analyze user behavior on our site to optimize Lumosity and the training experience. Cascalog allows our Research & Development team to efficiently analyze our database of human cognitive performance – the largest in the world with over 450 million data points - to gain new insights on cognitive training.</p>
 </td>
 </tr>
-
 
 <td>
 <img src="http://si0.twimg.com/a/1310175040/images/logos/logo_twitter_withbird_1000_allblue.png" width=250px />
