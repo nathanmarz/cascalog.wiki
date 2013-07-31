@@ -46,6 +46,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 - [Cascalog for the Impatient](https://github.com/Quantisan/Impatient)
 - [Using Cascalog for Extract, Transform and Load](http://ianrumford.github.io/blog/2012/09/29/using-cascalog-for-extract-transform-and-load/)
 - [JCascalog Trevni Example](https://github.com/mykidong/jcascalog-trevni-example)
+- [JCascalog Parquet Example](https://github.com/mykidong/jcascalog-parquet-example)
 
 ## Documentation Todo
 
