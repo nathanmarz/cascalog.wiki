@@ -1,4 +1,4 @@
-Cascalog includes two basic operators for specification of predicate input and output variables: `:<` and `:>`. Each of these has an equivalent version (`:<<` and `:>>` respectively) that allows for specification of arrays of input and output variables. We'll start with the more familiar operators, `:<` and `:>`.
+Cascalog includes two basic operators for specification of predicate input and output variables: `:<` and `:>`. Each of these has an equivalent version (`:<<` and `:>>` respectively) that allows for specification of sequences of input and output variables. We'll start with the more familiar operators, `:<` and `:>`.
 
 ## :< and :> ##
 
@@ -37,7 +37,7 @@ The `+` function receives `?a` and `?b`, and generates `?c`. A more explicit for
     (+ :< ?a ?b :> ?c)
 ```
 
-The `:<` ushers the variables to its right into the function to its left. We can leave it out in almost all queries because Cascalog is smart enough to detect where `:<` should go; at the break between the first function and the following dynamic variables. `:>` is necessary, as there is no other way to distinguish between inputs and outputs.
+The `:<` ushers the variables to its right into the function to its left. We can leave it out in almost all queries because Cascalog is smart enough to infer where `:<` should go; at the break between the first function and the following dynamic variables. `:>` is necessary, as there is no other way to distinguish between inputs and outputs.
 
 This should help us with our understanding of the other form we've seen for predicates. This second form involves a single function and a series of vars:
 
@@ -76,11 +76,12 @@ As an example, the following query is functionally equivalent to the one discuss
         (+ :<< my-vars :> ?c))
 ```
 
-Note that variables within `my-vars` are strings. Trying to put straight symbols into a sequence results in the expected error:
+`my-vars` is bound to a single sequence of Cascalog vars. If you want to use a sequence of vars, you have to explicitly place the `:<<` or `:>>`. Cascalog can't infer the difference between `:<` and `:<<`.
+
+Also note that variables within `my-vars` are strings. If you want to use symbols outside of the body of the `<-` macro, you have to quote them:
 
 ```shell
-    user=> [?a ?b]
-    java.lang.Exception: Unable to resolve symbol: ?a in this context (NO_SOURCE_FILE:0)
+    user=> ['?a '?b]
 ```
 
 ### :#> ###
