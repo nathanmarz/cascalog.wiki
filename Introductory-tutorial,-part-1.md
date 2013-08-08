@@ -245,4 +245,4 @@ Cascalog is being actively improved. You can expect more features to allow for r
 
 I'd love to hear your feedback on Cascalog. If you have any comments, questions, or concerns please leave a comment below, contact me on Twitter, send me an email at nathan.marz@gmail.com, or chat with me in the #cascading room on freenode. 
 
-See the next article to learn about more Cascalog features such as outer joins, sorting, and combiners.
+See the [next article](Introductory Tutorial, Part 2) to learn about more Cascalog features such as outer joins, sorting, and combiners.
