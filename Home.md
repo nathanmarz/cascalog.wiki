@@ -17,6 +17,8 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 ## Documentation
 
 - [[Getting Started]]
+- [[Introductory Tutorial, Part 1]]
+- [[Introductory Tutorial, Part 2]]
 - [[JCascalog]]
 - [[Defining and executing queries]]
 - [[How Cascalog executes a query]]
@@ -34,8 +36,6 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 
 ### Overviews
 
-- [[Introductory Tutorial, Part 1]]
-- [Introductory Tutorial, Part 2](http://nathanmarz.com/blog/new-cascalog-features-outer-joins-combiners-sorting-and-more.html)
 - [Developing and deploying a Cascalog query on a Hadoop cluster](http://nathanmarz.com/blog/news-feed-in-38-lines-of-code-using-cascalog.html)
 - [Why Yieldbot chose Cascalog over Pig for Hadoop processing](http://tech.backtype.com/52456836)
 - [Which operation def macro should I use in Cascalog?](http://entxtech.blogspot.com/2010/12/which-operation-def-macro-should-i-use.html)
