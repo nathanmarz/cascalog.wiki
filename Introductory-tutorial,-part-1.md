@@ -1,6 +1,6 @@
 I'm very excited to be releasing Cascalog as open-source today. Cascalog is a Clojure-based query language for Hadoop inspired by Datalog.
 
-## Highlights
+### Highlights
 
 - **Simple** - Functions, filters, and aggregators all use the same syntax. Joins are implicit and natural.
 - **Expressive** - Logical composition is very powerful, and you can run arbitrary Clojure code in your query with little effort.
