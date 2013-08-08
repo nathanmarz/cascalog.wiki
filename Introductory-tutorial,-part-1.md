@@ -1,3 +1,5 @@
+(This text began as Nathan's initial announcement about Cascalog. We've moved it here to allow for updates as the API changes. Check out [the original](http://nathanmarz.com/blog/introducing-cascalog-a-clojure-based-query-language-for-hado.html) for a great comment thread.)
+
 I'm very excited to be releasing Cascalog as open-source today. Cascalog is a Clojure-based query language for Hadoop inspired by Datalog.
 
 ### Highlights
