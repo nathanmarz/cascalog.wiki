@@ -34,7 +34,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 
 ### Overviews
 
-- [Introductory Tutorial, Part 1](http://nathanmarz.com/blog/introducing-cascalog-a-clojure-based-query-language-for-hado.html)
+- [[Introductory Tutorial, Part 1]]
 - [Introductory Tutorial, Part 2](http://nathanmarz.com/blog/new-cascalog-features-outer-joins-combiners-sorting-and-more.html)
 - [Developing and deploying a Cascalog query on a Hadoop cluster](http://nathanmarz.com/blog/news-feed-in-38-lines-of-code-using-cascalog.html)
 - [Why Yieldbot chose Cascalog over Pig for Hadoop processing](http://tech.backtype.com/52456836)
