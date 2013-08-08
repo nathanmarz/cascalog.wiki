@@ -13,7 +13,7 @@ I'm very excited to be releasing Cascalog as open-source today. Cascalog is a Cl
 - **Query anything** - Query HDFS data, database data, and/or local data by making use of Cascading's "Tap" abstraction
 - **Careful handling of null values** - Null values can make life difficult. Cascalog has a feature called "non-nullable variables" that makes dealing with nulls painless.
 - **First class interoperability with Cascading** - Operations defined for Cascalog can be used in a Cascading flow and vice-versa
-- **First class interoperability with Clojur**e - Can use regular Clojure functions as operations or filters, and since Cascalog is a Clojure DSL, you can use it in other Clojure code.
+- **First class interoperability with Clojure** - Can use regular Clojure functions as operations or filters, and since Cascalog is a Clojure DSL, you can use it in other Clojure code.
 
 OK, let's jump into Cascalog and see what it's all about! I'm going walk us through Cascalog with a series of examples. These examples all make use of the "playground" that comes with the project. I recommend that you download Cascalog and follow along in your REPL (only takes a few minutes to get up and running - instructions are in the README).
 
