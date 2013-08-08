@@ -5,7 +5,7 @@ Cascalog is hosted at the [Clojars maven repo](http://clojars.org/cascalog).
 
 ## Learning Cascalog
 
-Read the tutorials and follow along in your REPL. Experiment with Cascalog's playground dataset. The tutorials can be found [here](http://nathanmarz.com/blog/introducing-cascalog-a-clojure-based-query-language-for-hado.html) and [here](http://nathanmarz.com/blog/new-cascalog-features-outer-joins-combiners-sorting-and-more.html).
+Read the tutorials and follow along in your REPL. Experiment with Cascalog's playground dataset. The tutorials can be found [here](Introductory Tutorial, Part 1) and [here](Introductory Tutorial, Part 2).
 
 Nathan's [tech talk at LinkedIn](http://vimeo.com/16398892) goes through an in-depth example of using Cascalog to perform a complex query on real-world data. Watching this talk in full is highly recommended.
 
