@@ -32,21 +32,30 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 
 ## Articles around the web
 
+### Overviews
+
 - [Introductory Tutorial, Part 1](http://nathanmarz.com/blog/introducing-cascalog-a-clojure-based-query-language-for-hado.html)
 - [Introductory Tutorial, Part 2](http://nathanmarz.com/blog/new-cascalog-features-outer-joins-combiners-sorting-and-more.html)
 - [Developing and deploying a Cascalog query on a Hadoop cluster](http://nathanmarz.com/blog/news-feed-in-38-lines-of-code-using-cascalog.html)
 - [Why Yieldbot chose Cascalog over Pig for Hadoop processing](http://tech.backtype.com/52456836)
-- [Summarizing next-gen sequencing variation statistics with Hadoop using Cascalog](http://bcbio.wordpress.com/2011/07/04/summarizing-next-gen-sequencing-variation-statistics-with-hadoop-using-cascalog/)
 - [Which operation def macro should I use in Cascalog?](http://entxtech.blogspot.com/2010/12/which-operation-def-macro-should-i-use.html)
 - [Cascalog made easier](http://jimdrannbauer.com/2011/02/04/cascalog-made-easier/)
+
+### Tutorials
+
+- [Cascalog for the Impatient](https://github.com/Quantisan/Impatient)
+- [Summarizing next-gen sequencing variation statistics with Hadoop using Cascalog](http://bcbio.wordpress.com/2011/07/04/summarizing-next-gen-sequencing-variation-statistics-with-hadoop-using-cascalog/)
 - [Generator as filter / negations](http://groups.google.com/group/cascalog-user/browse_thread/thread/17bbe772159b8ffa)
 - [Catching errors with traps](http://groups.google.com/group/cascalog-user/browse_thread/thread/f9257bf8002e053a)
-- [Testing Cascalog with Midje](http://sritchie.github.com/2011/09/30/testing-cascalog-with-midje.html)
-- [Testing Cascalog with Midje, Part 2](http://sritchie.github.com/2012/01/22/cascalog-testing-20.html)
-- [Cascalog for the Impatient](https://github.com/Quantisan/Impatient)
 - [Using Cascalog for Extract, Transform and Load](http://ianrumford.github.io/blog/2012/09/29/using-cascalog-for-extract-transform-and-load/)
 - [JCascalog Trevni Example](https://github.com/mykidong/jcascalog-trevni-example)
 - [JCascalog Parquet Example](https://github.com/mykidong/jcascalog-parquet-example)
+
+### Testing
+
+- [Testing Cascalog with Midje](http://sritchie.github.com/2011/09/30/testing-cascalog-with-midje.html)
+- [Testing Cascalog with Midje, Part 2](http://sritchie.github.com/2012/01/22/cascalog-testing-20.html)
+- [Screen6: Testing Cascalog with Midje](http://blog.screen6.io/post/57428073723/introduction-to-testing-cascalog-with-midje)
 
 ## Documentation Todo
 
