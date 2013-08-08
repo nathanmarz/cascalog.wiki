@@ -44,6 +44,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 ### Tutorials
 
 - [Cascalog for the Impatient](https://github.com/Quantisan/Impatient)
+- [News Feed in 38 lines of Cascalog](http://nathanmarz.com/blog/news-feed-in-38-lines-of-code-using-cascalog.html)
 - [Summarizing next-gen sequencing variation statistics with Hadoop using Cascalog](http://bcbio.wordpress.com/2011/07/04/summarizing-next-gen-sequencing-variation-statistics-with-hadoop-using-cascalog/)
 - [Generator as filter / negations](http://groups.google.com/group/cascalog-user/browse_thread/thread/17bbe772159b8ffa)
 - [Catching errors with traps](http://groups.google.com/group/cascalog-user/browse_thread/thread/f9257bf8002e053a)
