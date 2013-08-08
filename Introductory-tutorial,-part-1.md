@@ -13,7 +13,7 @@ I'm very excited to be releasing Cascalog as open-source today. Cascalog is a Cl
 
 OK, let's jump into Cascalog and see what it's all about! I'm going walk us through Cascalog with a series of examples. These examples all make use of the "playground" that comes with the project. I recommend that you download Cascalog and follow along in your REPL (only takes a few minutes to get up and running - instructions are in the README).
 
-## Basic queries
+### Basic queries
 
 First, let's start the REPL and load the playground:
 
@@ -55,7 +55,7 @@ user=> (?<- (stdout) [?person] (follows "emily" ?person)
 ```
 You may not have noticed, but there's actually a join happening in this query. The value of ?person must be the same wherever it is used, and since "follows" and "gender" are separate sources of data, Cascalog will use a join to resolve the query.
 
-## Structure of a query
+### Structure of a query
 
 Let's look at the structure of a query in more detail. Let's deconstruct the following query:
 
@@ -100,7 +100,7 @@ In this case, `<` will act as a function and bind a new variable `?young` as a b
 
 The ordering of predicates doesn't matter. Cascalog is purely declarative.
 
-## Variables and constant substitution
+### Variables and constant substitution
 
 Variables are symbols that begin with either `?` or `!`. Sometimes you don't care about the value of an output variable and can use the symbol `_` to ignore the variable. Anything else will be evaluated and inserted as a constant within the query. This feature is called "constant substitution" and we've already been making heavy use of it so far. Using a constant as an output variable acts as a filter on the results of the function. For example:
 
@@ -129,7 +129,7 @@ user=> (?<- (stdout) [?person1 ?person2 ?delta]
     (< ?delta 0))
 ```
 
-## Aggregators
+### Aggregators
 
 Now let's check out our first _aggregator_. Let's find the number of people less than 30 years old:
 
@@ -158,7 +158,7 @@ user=> (?<- (stdout) [?country ?avg]
 
 Notice that we applied the `div` operation to the results of the aggregators for our final result. Any operations that are dependent on aggregator output variables will execute after the aggregators run.
 
-## Custom operations
+### Custom operations
 
 Next, let's write a query to count the number of times each word appears in a set of sentences. To do this, we are going to define a custom operation to use within the query:
 
@@ -196,7 +196,7 @@ user=> (?<- (stdout) [?bucket ?gender ?count]
         (agebucket ?age :> ?bucket) (c/count ?count))
 ```
 
-## Non-nullable variables
+### Non-nullable variables
 
 Cascalog has a feature called "non-nullable variables" that allows you to handle null values gracefully. We've actually been using non-nullable variables this whole time. Variables prefixed with a `?` are non-nullable variables, and variables prefixed with a `!` are nullable variables. Cascalog inserts null checks to filter out any records in which a non-nullable variable is bound to null.
 
@@ -210,7 +210,7 @@ user=> (?<- (stdout) [?person !city] (location ?person _ _ !city))
 
 The second query includes some null values in the result set.
 
-## Subqueries
+### Subqueries
 
 Finally, let's look at some more complex queries that make use of subqueries. Let's determine all the follow relationships in which both people follow more than 2 people:
 
@@ -235,7 +235,7 @@ user=> (let [many-follows (<- [?person] (follows ?person _)
 
 Here we define both of our queries without executing them. We then use the query execution operator `?-` to bind each query to a tap. ?- executes both queries in tandem.
 
-## Conclusion
+### Conclusion
 
 Cascalog is being actively improved. You can expect more features to allow for richer queries and query planner improvements to be added over time.
 
