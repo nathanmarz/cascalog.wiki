@@ -52,6 +52,11 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 - [JCascalog Trevni Example](https://github.com/mykidong/jcascalog-trevni-example)
 - [JCascalog Parquet Example](https://github.com/mykidong/jcascalog-parquet-example)
 
+### Clever Gists
+
+- [Manipulating Clojure Maps in Cascalog](https://gist.github.com/sritchie/1444898)
+- [A Thrush operator on Cascalog](https://gist.github.com/sritchie/1675672)
+
 ### Testing
 
 - [Testing Cascalog with Midje](http://sritchie.github.com/2011/09/30/testing-cascalog-with-midje.html)
