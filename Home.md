@@ -56,6 +56,7 @@ Cascalog is hosted on Github at [[http://github.com/nathanmarz/cascalog]].
 
 - [Manipulating Clojure Maps in Cascalog](https://gist.github.com/sritchie/1444898)
 - [A Thrush operator on Cascalog](https://gist.github.com/sritchie/1675672)
+- [Keyword arguments and local-only JobConf](https://gist.github.com/sritchie/954c86f15962e3bd7928)
 
 ### Testing
 
