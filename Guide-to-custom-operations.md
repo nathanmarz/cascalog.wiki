@@ -201,7 +201,7 @@ Results in:
         ["b" 2] 
 ```
 
-**defaggregateop**: Defines an aggregator which must be written in a more restricted way. Aggregators **can** be used with other aggregators in a query (i.e., you can do a count and sum of a group at same time). Aggregators operate reduce-side. Aggregators consist of code for  "initializing", "aggregating", and "extracting a result". Aggregators return a seq of tuples. Aggregators have the same performance as buffers but are more composable, so aggregators are preferable to buffers when possible. Aggregators return a seq of tuples.
+**defaggregateop**: Defines an aggregator which must be written in a more restricted way. Aggregators **can** be used with other aggregators in a query (i.e., you can do a count and sum of a group at same time). Aggregators operate reduce-side. Aggregators consist of code for  "initializing", "aggregating", and "extracting a result". Aggregators have the same performance as buffers but are more composable, so aggregators are preferable to buffers when possible. Aggregators return a seq of tuples.
 
 An `aggregateop` accumulates some state over the course of the aggregation.
 
