@@ -115,7 +115,7 @@ Get the top 3 integers:
 ```clojure
 (?<- (stdout) [?n-out]
      (integer ?n) (:sort ?n) (:reverse true) 
-     (c/limit [3] ?n :> ?n-out)) 
+     ((c/limit 3) ?n :> ?n-out)) 
 ```
 
 Get at most one friend for each person: 
@@ -123,14 +123,14 @@ Get at most one friend for each person:
 ```clojure
 (?<- (stdout) [?p ?f-out] 
      (follows ?p ?p2) 
-     (c/limit [1] ?p2 :> ?f-out)) 
+     ((c/limit 1) ?p2 :> ?f-out)) 
 ```
 
 Get 5 follows relationships: 
 
 ```clojure
 (?<- (stdout) [?p-out ?p2-out] 
-     (follows ?p ?p2) (c/limit [5] ?p ?p2 :> ?p-out ?p2-out)) 
+     (follows ?p ?p2) ((c/limit 5) ?p ?p2 :> ?p-out ?p2-out)) 
 ```
 
 ## limit-rank
@@ -142,7 +142,7 @@ Get the top 3 integers with rank:
 (?<- (stdout) [?n-out ?r] 
      (integer ?n) 
      (:sort ?n) (:reverse true)
-     (c/limit-rank [3] ?n :> ?n-out ?r)) 
+     ((c/limit-rank 3) ?n :> ?n-out ?r)) 
 ```
 
 ## max
