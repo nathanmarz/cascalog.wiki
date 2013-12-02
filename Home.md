@@ -1,1 +1,3 @@
-This Wiki has been deprecated in favour of our documentation site at [cascalog.log](http://www.cascalog.org). The documentation site itself is [also open source](https://github.com/Quantisan/cascalog-doc), so pull requests are welcome!
+You can find our documentation site at [cascalog.org](http://www.cascalog.org).
+
+If you're looking to contribute to the documentation, here is the [website's source repository](https://github.com/Quantisan/cascalog-doc).
