@@ -1,6 +1,6 @@
 Sometimes you want to pass arguments to jobs, for example, as command line arguments to your hadoop jar at job submission time. You want this data available in the workers, that is, in the mappers and reducers that actually process the jobs.
 
-This is sometime called [side data](http://hadoopinterviews.com/side-data-distribution-techniques/).
+This is sometime called [side data](http://hadoopinterviews.com/side-data-distribution-techniques/). One could also call it a parameterized job.
 
 There are multiple ways to do this. One common way is to put this data in the JobConf, but the JobConf is not straighforward to use in cascalog. Another way is to use the distributed cache.
 
