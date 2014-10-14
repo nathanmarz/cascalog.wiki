@@ -4,7 +4,7 @@ This is sometime called [side data](http://hadoopinterviews.com/side-data-distri
 
 There are multiple ways to do this. One common way is to put this data in the JobConf, but the JobConf is not straighforward to use in cascalog. Another way is to use the distributed cache.
 
-Thanks to late compilation, in cascalog there is another, easy way: Let the back-arrow form `(<- [] ...)` close over the side data. In order for this to work, the side data must be serializable, for example, a string. It is also important to understand that there is no use in putting the side data in a var, as the workers will only see the root binding of it.
+Thanks to late compilation, in cascalog there is another, easy way: Let the back-arrow form `(<- [...] ...)` close over the side data. In order for this to work, the side data must be serializable, for example, a string. It is also important to understand that there is no use in putting the side data in a var, as the workers will only see the root binding of it.
 
 Example to show how it works:
 
