@@ -1,4 +1,4 @@
-Sometimes you want to pass arguments to jobs, for example, as command line arguments to your hadoop jar at job submission time. You want this data available in the workers, that is, in the mappers and reducers that actually process the jobs.
+Sometimes you want to pass arguments to jobs, for example, as command line arguments to the `hadoop jar` command. You want this data available in the workers, that is, in the mappers and reducers that actually process the jobs.
 
 This is sometimes called [side data](http://hadoopinterviews.com/side-data-distribution-techniques/). One could also call it a parameterized job.
 
