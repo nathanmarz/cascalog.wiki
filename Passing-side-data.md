@@ -13,6 +13,7 @@ Example to show how it works:
  (let [prefix (first args)]
   (?- (lfs-textline "hdfs://user/input.txt")
    (<- [?prefixed-string]
-       ((lfs-textline "hdfs://user/unprefixed-strings.txt") ?unprefixed-string)
+       ((lfs-textline "hdfs://user/unprefixed-strings.txt") 
+         :> ?unprefixed-string)
        (str prefix ?unprefixed-string :> ?prefixed-string)))))
 ````
