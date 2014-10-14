@@ -8,7 +8,7 @@ Thanks to late compilation, in cascalog there is another, easy way: Let the back
 
 It is important to understand that there is no use in putting the side data in a dynamic var, or a var that holds an atom, as the workers will only ever see the root binding of the var, and the initial value of the atom. That is because the workers will only run the code that is (called from) "inside" the back-arrow form, but will not run the `(binding)` or `(reset!)` that happens "outside" or "before" the back-arrow form.
 
-To add to the confusion, in local mode, when your taps are lfs-textlines, putting side data in vars may actually work.
+To add to the confusion, in local mode, when all your taps are vectors or lfs-textlines, putting side data in vars may actually work.
 
 Example to show how it works:
 
