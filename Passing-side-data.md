@@ -8,10 +8,11 @@ Thanks to late compilation, in cascalog there is another, easy way: Let the back
 
 Example to show how it works:
 
+````clojure
 (defn- main [& args]
  (let [prefix (first args)]
   (?- (lfs-textline "hdfs://user/input.txt")
    (<- [?prefixed-string]
        ((lfs-textline "hdfs://user/unprefixed-strings.txt") ?unprefixed-string)
        (str prefix ?unprefixed-string :> ?prefixed-string)))))
-
+````
