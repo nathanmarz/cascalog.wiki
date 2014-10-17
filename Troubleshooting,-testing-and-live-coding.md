@@ -34,6 +34,6 @@ There are certain features that support live, interactive coding:
 Logging with Log4j  (local mode only)
 -------------------------------------
 
-When all the taps in a job are `lfs-textline`s or vectors, you can run the `-main` in your jar directly using `java -jar`, instead of submitting it with `hadoop jar`. This is sometimes called local mode.
+When all the taps in a job are `lfs-textline`s or vectors (or stdout), you can run the `-main` in your jar directly using `java -jar`, instead of submitting it with `hadoop jar`. This is sometimes called local mode.
 
 When your jobs are running in this local mode, you can have a lot of information logged with log4j just by putting a standard log4j.xml in the classpath root of your jar. Any exceptions thrown in jobs will be printed to the configured log file with their full stacktrace.
