@@ -31,3 +31,9 @@ There are certain features that support live, interactive coding:
 * You can during development easily change some parts of Cascalog code to standard Clojure functions and call them from the REPL, for example a custom operator by replacing `(defaggregateop ` with `(defn `.
 * Queries can be of course executed from the REPL 
 
+Logging with Log4j  (local mode only)
+-------------------------------------
+
+When all the taps in a job are `lfs-textline`s or vectors, you can run the `-main` in your jar directly using `java -jar`, instead of submitting it with `hadoop jar`. This is sometimes called local mode.
+
+When your jobs are running in this local mode, you can have a lot of information logged with log4j just by putting a standard log4j.xml in the classpath root of your jar. Any exceptions thrown in jobs will be printed to the configured log file with their full stacktrace.
