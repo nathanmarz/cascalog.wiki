@@ -60,7 +60,7 @@ Similar to `!count`, but count values regardless whether they are null or not.
 ```clojure
 (<- [?count] 
     (source !val) 
-    (c/count !val :> ?count))
+    (c/count :> ?count))
 ```
 
 ## distinct-count
